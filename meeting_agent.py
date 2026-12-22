@@ -1,5 +1,5 @@
 
-import requests
+from google import genai
 
 def analyze_meeting(transcript):
 
@@ -28,16 +28,9 @@ def analyze_meeting(transcript):
     {transcript}
     """
 
-    response = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "llama3.2",
-            "prompt": prompt,
-            "stream": False
-        },
-        timeout=300
+    client = genai.Client()
+    response = client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=prompt,
     )
-
-    response.raise_for_status()
-
-    return response.json()["response"]
+    return response.text
